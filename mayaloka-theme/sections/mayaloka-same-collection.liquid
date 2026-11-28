@@ -36,9 +36,9 @@
               <h3>{{ related_product.title | escape }}</h3>
               <div class="mayaloka-mombatti__price">
                 {%- if related_product.compare_at_price > related_product.price -%}
-                  <s>{{ related_product.compare_at_price | money }}</s>{{ related_product.price | money }}
+                  <s>{{ related_product.compare_at_price | money_without_trailing_zeros }}</s>{{ related_product.price | money_without_trailing_zeros }}
                 {%- else -%}
-                  {{ related_product.price | money }}
+                  {{ related_product.price | money_without_trailing_zeros }}
                 {%- endif -%}
               </div>
             </div>

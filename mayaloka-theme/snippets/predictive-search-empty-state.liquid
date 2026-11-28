@@ -20,9 +20,24 @@
     <div class="predictive-search-results__inner">
       {% liquid
         assign collection = settings.empty_state_collection | default: collections.all
-        assign default_title = 'content.search_results_resource_products' | t
-        assign title = settings.empty_state_collection.title | default: default_title
+        assign title = settings.empty_state_collection.title | default: 'Trending now'
+        assign quick_links = linklists['main-menu'].links
       %}
+      {% if quick_links.size > 0 %}
+        <div class="mayaloka-search-quick">
+          <h4 class="predictive-search-results__title">Popular searches</h4>
+          <ul class="mayaloka-search-quick__list list-unstyled">
+            {% for link in quick_links limit: 8 %}
+              <li>
+                <a class="mayaloka-search-quick__chip" href="{{ link.url }}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+                  {{ link.title | escape }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
       {% paginate collection.products by 4 %}
         {% assign products = collection.products %}
         {% comment %} Only show products section if there are products to display {% endcomment %}
@@ -42,3 +57,132 @@
     </div>
   {% endif %}
 </div>
+
+{% stylesheet %}
+  /* ---------- Mayaloka search popup ---------- */
+  .predictive-search .search-input {
+    font-family: var(--mayaloka-font-body);
+    font-size: 16px;
+    color: var(--mayaloka-ink);
+  }
+
+  .predictive-search .search-input::placeholder {
+    color: rgba(35, 31, 32, .45);
+  }
+
+  .predictive-search .predictive-search__icon {
+    color: var(--mayaloka-maroon);
+  }
+
+  .predictive-search .predictive-search-results__title {
+    font-family: var(--mayaloka-font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--mayaloka-maroon);
+  }
+
+  .predictive-search .predictive-search-results__clear {
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--mayaloka-ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Popular searches chips */
+  .mayaloka-search-quick {
+    padding: 16px var(--padding-xl) 12px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(35, 31, 32, .08);
+  }
+
+  .mayaloka-search-quick .predictive-search-results__title {
+    margin-block: 0 12px;
+  }
+
+  .mayaloka-search-quick + .predictive-search-results__products .predictive-search-results__title {
+    margin-block-start: 16px;
+  }
+
+  .mayaloka-search-quick__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .mayaloka-search-quick__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border: 1px solid rgba(146, 25, 28, .22);
+    border-radius: 999px;
+    background: #faf2f2;
+    font-family: var(--mayaloka-font-body);
+    font-size: 13px;
+    color: var(--mayaloka-ink);
+    text-decoration: none;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  }
+
+  .mayaloka-search-quick__chip svg {
+    color: var(--mayaloka-maroon);
+    opacity: .75;
+  }
+
+  .mayaloka-search-quick__chip:hover,
+  .mayaloka-search-quick__chip:focus-visible {
+    background: var(--mayaloka-maroon);
+    border-color: var(--mayaloka-maroon);
+    color: #fff;
+  }
+
+  .mayaloka-search-quick__chip:hover svg,
+  .mayaloka-search-quick__chip:focus-visible svg {
+    color: #fff;
+  }
+
+  /* Product cards in search */
+  .predictive-search .predictive-search-results__card--product .resource-card__media {
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--mayaloka-paper);
+  }
+
+  .predictive-search .predictive-search-results__card--product .resource-card__image {
+    transition: transform .5s ease;
+  }
+
+  .predictive-search .predictive-search-results__card--product:hover .resource-card__image {
+    transform: scale(1.04);
+  }
+
+  .predictive-search .predictive-search-results__card--product .resource-card__title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-top: 8px;
+    font-family: var(--mayaloka-font-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--mayaloka-ink);
+  }
+
+  .predictive-search .predictive-search-results__card--product .price,
+  .predictive-search .predictive-search-results__card--product .resource-card__subtext {
+    font-family: var(--mayaloka-font-body);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mayaloka-maroon);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .predictive-search .predictive-search-results__card--product:hover .resource-card__image { transform: none; }
+  }
+{% endstylesheet %}

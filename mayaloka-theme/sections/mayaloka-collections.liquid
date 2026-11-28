@@ -69,7 +69,7 @@
           <p{% if description == 'Small pieces, unmistakable presence.' %} class="mayaloka-coll-card__description--bold"{% endif %}>{{ description }}</p>
             {% endif %}
             {% if product_details %}
-              <span class="mayaloka-coll-card__price">{{ product.price | money }}</span>
+              <span class="mayaloka-coll-card__price">{{ product.price | money_without_trailing_zeros }}</span>
             {% elsif section.settings.show_count and collection != blank and collection.products_count > 0 %}
               <span class="mayaloka-coll-card__count">
                 {{- collection.products_count }}

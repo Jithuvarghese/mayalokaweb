@@ -77,6 +77,76 @@
   </div>
 </results-list>
 
+{% stylesheet %}
+  /* ---------- Mayaloka PLP polish ---------- */
+
+  /* Toolbar: thin rules above/below, small spaced labels */
+  .product-grid-container .facets--horizontal {
+    border-block: 1px solid rgba(35, 31, 32, .1);
+    margin-bottom: 24px;
+  }
+
+  .product-grid-container :is(.facets--horizontal, .facets-mobile-wrapper) :is(.facets__summary, .facets__label, .facets-toggle__button) {
+    font-family: var(--mayaloka-font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--mayaloka-ink);
+  }
+
+  .product-grid-container :is(.facets--horizontal, .facets-mobile-wrapper) :is(.facets__summary, .facets-toggle__button):hover {
+    color: var(--mayaloka-maroon);
+  }
+
+  .product-grid-container .products-count-wrapper,
+  .product-grid-container .products-count {
+    font-family: var(--mayaloka-font-body);
+    font-size: 12px;
+    letter-spacing: .06em;
+    color: var(--mayaloka-ink-soft);
+  }
+
+  /* Product cards */
+  .product-grid-container .product-card .product-card__content {
+    gap: 2px;
+  }
+
+  .product-grid-container .product-card a.contents .text-block :is(p, h1, h2, h3, h4, h5, h6) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .product-grid-container .card-gallery {
+    background: var(--mayaloka-paper);
+    overflow: hidden;
+  }
+
+  /* Sale / sold-out badges in brand colours */
+  .product-grid-container .product-badges__badge {
+    background: var(--mayaloka-maroon) !important;
+    color: #fff !important;
+    font-family: var(--mayaloka-font-body) !important;
+    font-size: 10px !important;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  @media screen and (max-width: 749px) {
+    .product-grid-container .product-card a.contents .text-block :is(p, h1, h2, h3, h4, h5, h6) {
+      font-size: 13.5px !important;
+    }
+
+    .product-grid-container .product-card product-price.text-block {
+      font-size: 13px !important;
+    }
+  }
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "t:names.collection_container",
