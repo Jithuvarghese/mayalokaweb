@@ -139,10 +139,66 @@
         "padding-block-start": 0,
         "padding-block-end": 32
       }
+    },
+    "seo_text": {
+      "type": "mayaloka-collection-seo",
+      "blocks": {
+        "seo_necklace": {
+          "type": "collection_text",
+          "settings": {
+            "collection": "necklace",
+            "heading": "Anti-Tarnish Necklaces, Made to Be Layered",
+            "body": "<p>Discover Mayaloka's collection of <strong>anti-tarnish necklaces</strong>: modern fashion jewellery inspired by the India we grew up around. From delicate everyday chains to <strong>gold-tone statement necklaces</strong>, chokers and long layered pieces, each design is made to carry a little story, whether you wear it on its own or stack it with your favourites.</p><p>Every necklace has a premium anti-tarnish finish that keeps its shine, so you can wear it day after day without worrying about it dulling. Our pieces are <strong>hypoallergenic</strong> and gentle on the skin, and they're handcrafted with attention to every detail, from clasps and settings to the finish itself.</p><ul><li><strong>Everyday necklaces</strong> Light, minimal pieces for work, college and weekends.</li><li><strong>Statement and studded necklaces</strong> Bold, festive designs for weddings, celebrations and evenings out.</li><li><strong>Layered necklaces and chokers</strong> Pieces made to be stacked and mixed for your own look.</li></ul><p>Looking for a gift? A Mayaloka necklace is a thoughtful present for birthdays, anniversaries and festive occasions. Complete the look with matching <a href=\"/collections/earrings\">earrings</a>, <a href=\"/collections/rings\">rings</a> and <a href=\"/collections/bracelets\">bracelets</a>.</p>"
+          }
+        },
+        "seo_earrings": {
+          "type": "collection_text",
+          "settings": {
+            "collection": "earrings",
+            "heading": "Anti-Tarnish Earrings for Every Day and Every Occasion",
+            "body": "<p>Shop Mayaloka's <strong>anti-tarnish earrings</strong>: small pieces with an unmistakable presence. Our collection brings together <strong>studs, hoops, drops and statement earrings</strong> that mix old-world Indian inspiration with a modern, wearable design.</p><p>Each pair has a premium anti-tarnish finish that stays bright with regular wear. Our earrings are <strong>hypoallergenic</strong>, so they're comfortable from morning to night even for sensitive ears, and they're handcrafted with care so every pair feels like something you discovered.</p><ul><li><strong>Studs</strong> Subtle everyday earrings for the office or a quiet brunch.</li><li><strong>Hoops</strong> Versatile designs that go from casual to dressed-up.</li><li><strong>Drops and statement earrings</strong> Eye-catching pieces for festivals, weddings and parties.</li></ul><p>Earrings make an easy, much-loved gift for friends, sisters and yourself. Pair them with a <a href=\"/collections/necklace\">necklace</a> or stack them with <a href=\"/collections/rings\">rings</a> and <a href=\"/collections/bracelets\">bracelets</a> for a full look.</p>"
+          }
+        },
+        "seo_rings": {
+          "type": "collection_text",
+          "settings": {
+            "collection": "rings",
+            "heading": "Anti-Tarnish Rings You'll Never Want to Take Off",
+            "body": "<p>Explore Mayaloka's collection of <strong>anti-tarnish rings</strong>: fashion rings designed for everyday wear and made to last. From slim stackable bands to <strong>gold-tone statement and cocktail rings</strong>, every piece blends nostalgic Indian details with a clean, modern shape.</p><p>Rings face more everyday wear than almost any other jewellery, so ours have a premium anti-tarnish finish that holds its shine. They're <strong>hypoallergenic</strong> and comfortable to wear, and they're handcrafted with fine detailing you'll notice every time you look down at your hands.</p><ul><li><strong>Stackable rings</strong> Mix, match and layer several on one hand.</li><li><strong>Statement rings</strong> Bold single pieces that finish an outfit.</li><li><strong>Everyday rings</strong> Understated designs you can wear from morning to night.</li></ul><p>A ring is a meaningful gift for someone special or for yourself. Finish the look with <a href=\"/collections/bracelets\">bracelets</a>, <a href=\"/collections/earrings\">earrings</a> and a <a href=\"/collections/necklace\">necklace</a> from the same collection.</p>"
+          }
+        },
+        "seo_bracelets": {
+          "type": "collection_text",
+          "settings": {
+            "collection": "bracelets",
+            "heading": "Anti-Tarnish Bracelets to Stack, Wear and Keep",
+            "body": "<p>Shop Mayaloka's <strong>anti-tarnish bracelets</strong>: pieces made to be stacked, worn every day and kept for years. Our collection includes <strong>chain bracelets, cuffs, bangles and charm bracelets</strong> inspired by the colours, textures and little details of the India we grew up around.</p><p>Each bracelet has a premium anti-tarnish finish so it keeps its shine through daily wear. They're <strong>hypoallergenic</strong>, gentle on the skin and handcrafted with care, from secure clasps to a smooth, comfortable fit.</p><ul><li><strong>Charm bracelets</strong> Playful, nostalgic pieces that tell a story.</li><li><strong>Chain bracelets</strong> Fine, minimal designs for everyday stacking.</li><li><strong>Cuffs and bangles</strong> Bolder pieces for festive and evening looks.</li></ul><p>Bracelets are an easy, thoughtful gift for any occasion. Build a full stack with our <a href=\"/collections/rings\">rings</a>, or pair them with <a href=\"/collections/earrings\">earrings</a> and a <a href=\"/collections/necklace\">necklace</a>.</p>"
+          }
+        },
+        "seo_mombatti": {
+          "type": "collection_text",
+          "settings": {
+            "collection": "mombatti",
+            "heading": "Mombatti: Hand-Poured Scented Candles",
+            "body": "<p>Meet <strong>Mombatti</strong>, Mayaloka's line of <strong>hand-poured scented candles</strong>. Each candle is a little world of its own, made to fill your home with a mood and a memory, whether that's a cosy café afternoon, a sweet treat or a garden in bloom.</p><p>Find the scent that suits you across our candle collections:</p><ul><li><strong>Fortune Series</strong> Candles with a nostalgic message and a story to unwrap.</li><li><strong>Café scents</strong> Warm, comforting fragrances inspired by your favourite drinks.</li><li><strong>Sweet scents</strong> Soft, dessert-inspired fragrances that feel like a treat.</li><li><strong>Floral scents</strong> Fresh, calming fragrances inspired by flowers and gardens.</li></ul><p>Thoughtfully designed and beautifully packaged, a Mombatti <strong>scented candle makes a lovely gift</strong> for housewarmings, birthdays, Diwali and festive hampers, or a small everyday luxury for yourself. Pair one with a piece from our <a href=\"/collections/necklace\">jewellery collections</a> for a gift that feels truly personal.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "seo_necklace",
+        "seo_earrings",
+        "seo_rings",
+        "seo_bracelets",
+        "seo_mombatti"
+      ],
+      "settings": {
+        "label": "About the collection"
+      }
     }
   },
   "order": [
     "section",
-    "main"
+    "main",
+    "seo_text"
   ]
 }

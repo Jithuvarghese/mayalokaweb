@@ -1,0 +1,321 @@
+{% comment %}
+  Collection SEO copy. Add one "Collection text" block per collection;
+  only the block whose collection matches the current page is rendered.
+  Full text is always in the HTML (crawlable); the fade/"Read more" is visual only.
+{% endcomment %}
+{% liquid
+  assign current_handle = closest.collection.handle
+  assign seo_block = null
+  for block in section.blocks
+    if block.settings.collection != blank and block.settings.collection.handle == current_handle
+      assign seo_block = block
+      break
+    endif
+  endfor
+%}
+
+{% if seo_block != null and seo_block.settings.body != blank %}
+  <div class="mayaloka-coll-seo" {{ seo_block.shopify_attributes }}>
+    <div class="mayaloka-coll-seo__wrap">
+      <header class="mayaloka-coll-seo__head">
+        {% if section.settings.label != blank %}
+          <p class="mayaloka-coll-seo__label">{{ section.settings.label }}</p>
+        {% endif %}
+        {% if seo_block.settings.heading != blank %}
+          <h2 class="mayaloka-coll-seo__heading">{{ seo_block.settings.heading }}</h2>
+        {% endif %}
+        <span class="mayaloka-coll-seo__rule" aria-hidden="true"></span>
+      </header>
+
+      <mayaloka-seo-text class="mayaloka-coll-seo__content">
+        <div class="mayaloka-coll-seo__body" id="CollSeoBody-{{ section.id }}">
+          {{ seo_block.settings.body }}
+        </div>
+        <button
+          type="button"
+          class="mayaloka-coll-seo__toggle"
+          aria-controls="CollSeoBody-{{ section.id }}"
+          aria-expanded="false"
+          hidden
+        >
+          <span class="mayaloka-coll-seo__toggle-more">Read more</span>
+          <span class="mayaloka-coll-seo__toggle-less">Read less</span>
+        </button>
+      </mayaloka-seo-text>
+    </div>
+  </div>
+{% endif %}
+
+{% javascript %}
+  if (!customElements.get('mayaloka-seo-text')) {
+    customElements.define(
+      'mayaloka-seo-text',
+      class extends HTMLElement {
+        connectedCallback() {
+          this.body = this.querySelector('.mayaloka-coll-seo__body');
+          this.button = this.querySelector('.mayaloka-coll-seo__toggle');
+          if (!this.body || !this.button) return;
+
+          this.classList.add('is-collapsed');
+          // Only offer the toggle when the text is actually taller than the collapsed height.
+          if (this.body.scrollHeight <= this.body.clientHeight + 8) {
+            this.classList.remove('is-collapsed');
+            return;
+          }
+
+          this.button.hidden = false;
+          this.button.addEventListener('click', () => {
+            const expanded = this.classList.toggle('is-expanded');
+            this.classList.toggle('is-collapsed', !expanded);
+            this.button.setAttribute('aria-expanded', String(expanded));
+            if (!expanded) this.closest('.mayaloka-coll-seo')?.scrollIntoView({ block: 'nearest' });
+          });
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
+{% stylesheet %}
+  .mayaloka-coll-seo {
+    --mayaloka-coll-seo-bg: #faf2f2;
+    position: relative;
+    background: var(--mayaloka-coll-seo-bg);
+    border-top: 1px solid rgba(146, 25, 28, .18);
+    padding: 72px 0 80px;
+  }
+
+  /* Divider ornament sitting on the top border */
+  .mayaloka-coll-seo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    background: var(--mayaloka-gold);
+    border: 1px solid var(--mayaloka-maroon);
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .mayaloka-coll-seo__wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* Heading */
+  .mayaloka-coll-seo__head {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .mayaloka-coll-seo__label {
+    font-family: var(--mayaloka-font-label);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--mayaloka-maroon);
+    margin: 0 0 12px;
+  }
+
+  .mayaloka-coll-seo__heading {
+    font-family: var(--mayaloka-font-display);
+    font-weight: 500;
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.25;
+    color: var(--mayaloka-ink);
+    margin: 0 auto;
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+
+  .mayaloka-coll-seo__rule {
+    display: block;
+    width: 48px;
+    height: 1px;
+    margin: 20px auto 0;
+    background: var(--mayaloka-maroon);
+    position: relative;
+  }
+
+  .mayaloka-coll-seo__rule::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    background: var(--mayaloka-gold);
+    border: 1px solid var(--mayaloka-maroon);
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  /* Body */
+  .mayaloka-coll-seo__body {
+    font-family: var(--mayaloka-font-body);
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--mayaloka-ink-soft);
+  }
+
+  .mayaloka-coll-seo__body p {
+    margin: 0 0 16px;
+    text-wrap: pretty;
+  }
+
+  .mayaloka-coll-seo__body strong {
+    color: var(--mayaloka-ink);
+    font-weight: 600;
+  }
+
+  .mayaloka-coll-seo__body a {
+    color: var(--mayaloka-maroon);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(146, 25, 28, .35);
+    transition: border-color .2s ease;
+  }
+
+  .mayaloka-coll-seo__body a:hover {
+    border-bottom-color: var(--mayaloka-maroon);
+  }
+
+  /* Style list → small cards */
+  .mayaloka-coll-seo__body ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 28px 0;
+    padding: 0;
+  }
+
+  .mayaloka-coll-seo__body li {
+    background: #fff;
+    border-top: 2px solid var(--mayaloka-gold);
+    box-shadow: 0 1px 0 rgba(146, 25, 28, .06);
+    padding: 16px 18px 18px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .mayaloka-coll-seo__body li strong {
+    display: block;
+    font-family: var(--mayaloka-font-display);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.3;
+    color: var(--mayaloka-maroon);
+    margin-bottom: 6px;
+  }
+
+  .mayaloka-coll-seo__body > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* Collapse / Read more */
+  .mayaloka-coll-seo__content.is-collapsed .mayaloka-coll-seo__body {
+    max-height: 220px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+
+  .mayaloka-coll-seo__toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px auto 0;
+    padding: 6px 2px;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--mayaloka-maroon);
+    font-family: var(--mayaloka-font-label);
+    font-size: 12px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--mayaloka-maroon);
+    cursor: pointer;
+  }
+
+  .mayaloka-coll-seo__toggle[hidden] {
+    display: none;
+  }
+
+  .mayaloka-coll-seo__toggle:hover {
+    color: var(--mayaloka-maroon-dark);
+  }
+
+  .mayaloka-coll-seo__toggle:focus-visible {
+    outline: 1px solid var(--mayaloka-maroon);
+    outline-offset: 4px;
+  }
+
+  .mayaloka-coll-seo__toggle-less,
+  .mayaloka-coll-seo__content.is-expanded .mayaloka-coll-seo__toggle-more {
+    display: none;
+  }
+
+  .mayaloka-coll-seo__content.is-expanded .mayaloka-coll-seo__toggle-less {
+    display: inline;
+  }
+
+  @media (max-width: 749px) {
+    .mayaloka-coll-seo { padding: 48px 0 56px; }
+    .mayaloka-coll-seo__wrap { padding: 0 16px; }
+    .mayaloka-coll-seo__head { margin-bottom: 24px; }
+    .mayaloka-coll-seo__label { font-size: 14px; }
+    .mayaloka-coll-seo__body { font-size: 14px; }
+    .mayaloka-coll-seo__body ul { grid-template-columns: 1fr; gap: 10px; margin: 22px 0; }
+    .mayaloka-coll-seo__content.is-collapsed .mayaloka-coll-seo__body { max-height: 200px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection SEO text",
+  "tag": "section",
+  "class": "mayaloka-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Add one block per collection. Only the block matching the collection being viewed is shown."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Small label above heading",
+      "default": "About the collection"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_text",
+      "name": "Collection text",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection SEO text"
+    }
+  ]
+}
+{% endschema %}

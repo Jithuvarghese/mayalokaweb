@@ -63,7 +63,10 @@
               "settings": {
                 "menu": "footer-shop",
                 "heading": "Shop",
-                "menu_spacing": 20
+                "menu_spacing": 20,
+                "show_as_accordion": true,
+                "accordion_icon": "plus",
+                "accordion_dividers": false
               }
             },
             "about_menu": {
@@ -71,7 +74,10 @@
               "settings": {
                 "menu": "footer-about",
                 "heading": "About",
-                "menu_spacing": 20
+                "menu_spacing": 20,
+                "show_as_accordion": true,
+                "accordion_icon": "plus",
+                "accordion_dividers": false
               }
             },
             "care_menu": {
@@ -79,7 +85,10 @@
               "settings": {
                 "menu": "footer-customer-care",
                 "heading": "Customer Care",
-                "menu_spacing": 20
+                "menu_spacing": 20,
+                "show_as_accordion": true,
+                "accordion_icon": "plus",
+                "accordion_dividers": false
               }
             }
           },
