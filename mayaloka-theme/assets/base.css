@@ -4213,37 +4213,6 @@ product-recommendations:has([data-has-recommendations='false']) {
     translate: 0px var(--atc-destination, 0px);
   }
 }
-.mayaloka-product-details {
-  width: 100%;
-  border-top: 1px solid rgba(0, 0, 0, .12);
-  margin-top: 8px;
-}
-
-.mayaloka-product-details__row {
-  display: grid;
-  grid-template-columns: minmax(7rem, .7fr) 1.3fr;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, .12);
-  font-size: .95rem;
-  line-height: 1.5;
-}
-
-.mayaloka-product-details__row > :first-child {
-  font-weight: 600;
-}
-
-.mayaloka-product-details__content > .mayaloka-product-details__row:last-child {
-  border-bottom: 0;
-}
-
-@media screen and (max-width: 749px) {
-  .mayaloka-product-details__row {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-}
-
 /* Collection, search, and browse grids: match home/PDP product card typography (Lato body). */
 .product-card a.contents .text-block,
 .product-card a.contents .text-block :is(p, h1, h2, h3, h4, h5, h6) {
@@ -4297,28 +4266,6 @@ product-recommendations:has([data-has-recommendations='false']) {
   font-weight: 400;
 }
 
-.mayaloka-product-details details {
-  border-bottom: 1px solid rgba(0, 0, 0, .12);
-}
-
-.mayaloka-product-details summary {
-  position: relative;
-  padding: 16px 28px 16px 0;
-  color: var(--mayaloka-maroon, #922021);
-  cursor: pointer;
-  font-family: var(--mayaloka-font-label, var(--font-body--family));
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: .06em;
-  list-style: none;
-  text-transform: uppercase;
-}
-
-.mayaloka-product-details summary::-webkit-details-marker { display: none; }
-.mayaloka-product-details summary::after { content: '+'; position: absolute; right: 4px; font-size: 20px; line-height: 1; }
-.mayaloka-product-details details[open] summary::after { content: '−'; }
-.mayaloka-product-details__content { padding-bottom: 8px; }
-
 /* The media arrows stay visible so shoppers can navigate without hover. */
 .product-information--mayaloka-pdp media-gallery slideshow-arrows .slideshow-control {
   opacity: 1 !important;
@@ -4338,11 +4285,18 @@ product-recommendations:has([data-has-recommendations='false']) {
 
 .product-information--mayaloka-pdp h1 {
   max-width: 100%;
-  overflow: hidden;
-  font-size: clamp(16px, 1.7vw, 26px) !important;
-  letter-spacing: -.025em;
-  text-overflow: clip;
-  white-space: nowrap;
+  margin: 0;
+  font-family: var(--mayaloka-font-display) !important;
+  font-size: clamp(24px, 2.4vw, 34px) !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.01em;
+  color: var(--mayaloka-ink);
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .product-information--mayaloka-pdp .product-media-container {

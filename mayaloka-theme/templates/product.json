@@ -6,8 +6,7 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "sections": {
     "main": {
       "type": "product-information",
@@ -136,7 +135,7 @@
                   "settings": {
                     "show_sale_price_first": true,
                     "show_installments": false,
-                    "show_tax_info": false,
+                    "show_tax_info": true,
                     "type_preset": "paragraph",
                     "width": "100%",
                     "alignment": "left",
@@ -171,9 +170,14 @@
                     "show_inventory_quantity": true
                   },
                   "blocks": {}
+                },
+                "pdp_eyebrow": {
+                  "type": "mayaloka-pdp-eyebrow",
+                  "settings": {}
                 }
               },
               "block_order": [
+                "pdp_eyebrow",
                 "text_xrnftG",
                 "price_tVjtKg",
                 "review",
@@ -238,13 +242,32 @@
                 }
               },
               "block_order": []
+            },
+            "pdp_size_guide": {
+              "type": "mayaloka-pdp-size-guide",
+              "settings": {
+                "page": "size-guide",
+                "label": "Size guide",
+                "collection_handles": "rings, bracelets"
+              }
+            },
+            "pdp_badges": {
+              "type": "mayaloka-pdp-badges",
+              "settings": {}
+            },
+            "pdp_details": {
+              "type": "mayaloka-pdp-details",
+              "settings": {}
             }
           },
           "block_order": [
             "group_icgrde",
             "divider_VJhene",
             "variant_picker_R3rGDr",
-            "buy_buttons_eYQEYi"
+            "pdp_size_guide",
+            "buy_buttons_eYQEYi",
+            "pdp_badges",
+            "pdp_details"
           ]
         }
       },
@@ -256,7 +279,8 @@
         "gap": 32,
         "color_scheme": "",
         "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-end": 0,
+        "enable_sticky_add_to_cart": true
       }
     },
     "mayaloka_same_collection": {

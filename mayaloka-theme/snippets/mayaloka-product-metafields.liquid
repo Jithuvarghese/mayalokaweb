@@ -1,58 +1,108 @@
+{%- doc -%}
+  PDP accordions: Description, Product details (from metafields), Care, Shipping & returns.
+
+  @param {object} product - The product
+  @param {string} [care_jewellery] - Default care text (richtext) for jewellery, used when the product has no material/care metafield
+  @param {string} [care_candle] - Default care text (richtext) for candles
+  @param {string} [shipping_text] - Shipping & returns text (richtext)
+{%- enddoc -%}
 {%- liquid
   assign weight_and_height = product.metafields.custom.weight_and_height.value | default: product.metafields.custom.weight_and_height
   assign total_burn_time = product.metafields.custom.total_burn_time.value | default: product.metafields.custom.total_burn_time
   assign material_and_care = product.metafields.custom.product_material_and_care.value | default: product.metafields.custom.product_material_and_care
-  assign has_product_details = false
-  assign has_description = false
-  if product.description != blank
-    assign has_description = true
+
+  assign is_candle = false
+  assign product_type = product.type | downcase
+  if product_type contains 'candle'
+    assign is_candle = true
   endif
+  for c in product.collections
+    if c.handle == 'mombatti'
+      assign is_candle = true
+    endif
+  endfor
+
+  assign has_details = false
   if weight_and_height != blank or total_burn_time != blank or material_and_care != blank
-    assign has_product_details = true
+    assign has_details = true
+  endif
+
+  assign default_care = care_jewellery
+  if is_candle
+    assign default_care = care_candle
+  endif
+
+  assign details_label = 'Product details'
+  if material_and_care contains 'Care'
+    assign details_label = 'Product details & care'
   endif
 -%}
 
-{%- if has_product_details or has_description -%}
-  <div class="mayaloka-product-details" aria-label="Product details">
-    {%- if has_description -%}
-      <details open>
-        <summary>Description</summary>
-        <div class="mayaloka-product-details__content rte">{{ product.description }}</div>
-      </details>
-    {%- endif -%}
-    {%- if has_product_details -%}
+<div class="mayaloka-product-details" aria-label="Product information">
+  {%- if product.description != blank -%}
+    <details open>
+      <summary>Description</summary>
+      <div class="mayaloka-product-details__content rte">{{ product.description }}</div>
+    </details>
+  {%- endif -%}
+
+  {%- if has_details -%}
     <details>
-      <summary>Specifications and care</summary>
+      <summary>{{ details_label }}</summary>
       <div class="mayaloka-product-details__content">
-    {%- if weight_and_height != blank -%}
-      {%- assign dimension_lines = weight_and_height | replace: '; ', '|' | replace: ', ', '|' | split: '|' -%}
-      {%- for line in dimension_lines -%}
-        {%- assign label = line | split: ':' | first | strip -%}
-        {%- assign value = line | remove_first: label | remove_first: ':' | strip -%}
-        {%- if label != blank and value != blank -%}
-          <div class="mayaloka-product-details__row"><span>{{ label | escape }}</span><span>{{ value | escape }}</span></div>
+        {%- if weight_and_height != blank -%}
+          {%- assign dimension_lines = weight_and_height | replace: '; ', '|' | replace: ', ', '|' | split: '|' -%}
+          {%- for line in dimension_lines -%}
+            {%- assign label = line | split: ':' | first | strip -%}
+            {%- assign value = line | remove_first: label | remove_first: ':' | strip -%}
+            {%- if label != blank and value != blank -%}
+              <div class="mayaloka-product-details__row"><span>{{ label | escape }}</span><span>{{ value | escape }}</span></div>
+            {%- endif -%}
+          {%- endfor -%}
         {%- endif -%}
-      {%- endfor -%}
-    {%- endif -%}
-    {%- if total_burn_time != blank -%}
-      <div class="mayaloka-product-details__row"><span>Total burn time</span><span>{{ total_burn_time | escape }}</span></div>
-    {%- endif -%}
-    {%- if material_and_care != blank -%}
-      {%- assign material_parts = material_and_care | replace: 'Care:', '|Care:' | split: '|' -%}
-      {%- for line in material_parts -%}
-        {%- assign label = line | split: ':' | first | strip -%}
-        {%- assign value = line | remove_first: label | remove_first: ':' | strip -%}
-        {%- if forloop.first and label == 'Material' -%}
-          {%- assign value = value | remove_first: 'Material:' | strip -%}
+        {%- if total_burn_time != blank -%}
+          <div class="mayaloka-product-details__row"><span>Total burn time</span><span>{{ total_burn_time | escape }}</span></div>
         {%- endif -%}
-        {%- if label != blank and value != blank -%}
-          <div class="mayaloka-product-details__row"><span>{{ label | escape }}</span><span>{{ value | escape }}</span></div>
+        {%- if material_and_care != blank -%}
+          {%- assign material_parts = material_and_care | replace: 'Care:', '|Care:' | split: '|' -%}
+          {%- for line in material_parts -%}
+            {%- assign label = line | split: ':' | first | strip -%}
+            {%- assign value = line | remove_first: label | remove_first: ':' | strip -%}
+            {%- if forloop.first and label == 'Material' -%}
+              {%- assign value = value | remove_first: 'Material:' | strip -%}
+            {%- endif -%}
+            {%- if label != blank and value != blank -%}
+              <div class="mayaloka-product-details__row"><span>{{ label | escape }}</span><span>{{ value | escape }}</span></div>
+            {%- endif -%}
+          {%- endfor -%}
         {%- endif -%}
-      {%- endfor -%}
-    {%- endif -%}
       </div>
     </details>
-    {%- endif -%}
-  </div>
-{%- endif -%}
+  {%- endif -%}
 
+  {%- if material_and_care == blank and default_care != blank -%}
+    <details>
+      <summary>{% if is_candle %}Candle care{% else %}Care instructions{% endif %}</summary>
+      <div class="mayaloka-product-details__content rte">{{ default_care }}</div>
+    </details>
+  {%- endif -%}
+
+  {%- if shipping_text != blank or shop.shipping_policy != blank or shop.refund_policy != blank -%}
+    <details>
+      <summary>Shipping &amp; returns</summary>
+      <div class="mayaloka-product-details__content rte">
+        {{ shipping_text }}
+        {%- if shop.shipping_policy != blank or shop.refund_policy != blank -%}
+          <p class="mayaloka-product-details__links">
+            {%- if shop.shipping_policy != blank -%}
+              <a href="{{ shop.shipping_policy.url }}">Shipping policy</a>
+            {%- endif -%}
+            {%- if shop.refund_policy != blank -%}
+              <a href="{{ shop.refund_policy.url }}">Returns &amp; refunds</a>
+            {%- endif -%}
+          </p>
+        {%- endif -%}
+      </div>
+    </details>
+  {%- endif -%}
+</div>

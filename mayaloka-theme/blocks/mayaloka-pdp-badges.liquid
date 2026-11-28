@@ -1,0 +1,137 @@
+{% comment %}
+  Three trust badges under the buy buttons. Candle products (Mombatti collection or
+  product type containing "candle") get their own set.
+{% endcomment %}
+{%- liquid
+  assign product = closest.product
+  assign is_candle = false
+  assign product_type = product.type | downcase
+  if product_type contains 'candle'
+    assign is_candle = true
+  endif
+  for c in product.collections
+    if c.handle == 'mombatti'
+      assign is_candle = true
+    endif
+  endfor
+  assign prefix = ''
+  if is_candle
+    assign prefix = 'candle_'
+  endif
+-%}
+
+<ul class="mayaloka-pdp-badges" {{ block.shopify_attributes }}>
+  {%- for i in (1..3) -%}
+    {%- liquid
+      assign icon_key = prefix | append: 'icon_' | append: i
+      assign text_key = prefix | append: 'text_' | append: i
+      assign icon = block.settings[icon_key]
+      assign text = block.settings[text_key]
+    -%}
+    {%- if text != blank -%}
+      <li class="mayaloka-pdp-badges__item">
+        <svg class="mayaloka-pdp-badges__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          {%- case icon -%}
+            {%- when 'sparkle' -%}
+              <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>
+            {%- when 'shield' -%}
+              <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>
+            {%- when 'gem' -%}
+              <path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16M15 4l-3 16"/>
+            {%- when 'flame' -%}
+              <path d="M12 3c.5 3 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.4 1.2-4 2.4-5 .4 1.8 1.4 2.8 2.6 2.8-.3-2.7-.8-5.4 0-8.3z"/>
+            {%- when 'gift' -%}
+              <path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14"/><path d="M12 7c-1.5-3.5-5.5-3.5-5.5-1 0 1 1 1 5.5 1zm0 0c1.5-3.5 5.5-3.5 5.5-1 0 1-1 1-5.5 1z"/>
+            {%- when 'lock' -%}
+              <rect x="5" y="10" width="14" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            {%- when 'leaf' -%}
+              <path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l8-8"/>
+            {%- else -%}
+              <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>
+          {%- endcase -%}
+        </svg>
+        <span class="mayaloka-pdp-badges__text">{{ text | escape }}</span>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+
+{% stylesheet %}
+  .mayaloka-pdp-badges {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 4px 0 0;
+    padding: 16px 0;
+    border-block: 1px solid rgba(35, 31, 32, .1);
+    width: 100%;
+  }
+
+  .mayaloka-pdp-badges__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+    text-align: center;
+  }
+
+  .mayaloka-pdp-badges__item + .mayaloka-pdp-badges__item {
+    border-left: 1px solid rgba(35, 31, 32, .1);
+  }
+
+  .mayaloka-pdp-badges__icon {
+    width: 26px;
+    height: 26px;
+    color: var(--mayaloka-maroon);
+  }
+
+  .mayaloka-pdp-badges__text {
+    font-family: var(--mayaloka-font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    line-height: 1.35;
+    color: var(--mayaloka-ink);
+  }
+
+  @media (max-width: 749px) {
+    .mayaloka-pdp-badges__text { font-size: 11px; letter-spacing: .04em; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Trust badges",
+  "settings": [
+    { "type": "header", "content": "Jewellery" },
+    { "type": "select", "id": "icon_1", "label": "Badge 1 icon", "default": "sparkle", "options": [
+      { "value": "sparkle", "label": "Sparkle" }, { "value": "shield", "label": "Shield" }, { "value": "gem", "label": "Gem" },
+      { "value": "flame", "label": "Flame" }, { "value": "gift", "label": "Gift" }, { "value": "lock", "label": "Lock" }, { "value": "leaf", "label": "Leaf" } ] },
+    { "type": "text", "id": "text_1", "label": "Badge 1 text", "default": "Anti-tarnish" },
+    { "type": "select", "id": "icon_2", "label": "Badge 2 icon", "default": "shield", "options": [
+      { "value": "sparkle", "label": "Sparkle" }, { "value": "shield", "label": "Shield" }, { "value": "gem", "label": "Gem" },
+      { "value": "flame", "label": "Flame" }, { "value": "gift", "label": "Gift" }, { "value": "lock", "label": "Lock" }, { "value": "leaf", "label": "Leaf" } ] },
+    { "type": "text", "id": "text_2", "label": "Badge 2 text", "default": "Hypoallergenic" },
+    { "type": "select", "id": "icon_3", "label": "Badge 3 icon", "default": "gem", "options": [
+      { "value": "sparkle", "label": "Sparkle" }, { "value": "shield", "label": "Shield" }, { "value": "gem", "label": "Gem" },
+      { "value": "flame", "label": "Flame" }, { "value": "gift", "label": "Gift" }, { "value": "lock", "label": "Lock" }, { "value": "leaf", "label": "Leaf" } ] },
+    { "type": "text", "id": "text_3", "label": "Badge 3 text", "default": "Handcrafted" },
+    { "type": "header", "content": "Candles (Mombatti)" },
+    { "type": "select", "id": "candle_icon_1", "label": "Badge 1 icon", "default": "flame", "options": [
+      { "value": "sparkle", "label": "Sparkle" }, { "value": "shield", "label": "Shield" }, { "value": "gem", "label": "Gem" },
+      { "value": "flame", "label": "Flame" }, { "value": "gift", "label": "Gift" }, { "value": "lock", "label": "Lock" }, { "value": "leaf", "label": "Leaf" } ] },
+    { "type": "text", "id": "candle_text_1", "label": "Badge 1 text", "default": "Hand-poured" },
+    { "type": "select", "id": "candle_icon_2", "label": "Badge 2 icon", "default": "gift", "options": [
+      { "value": "sparkle", "label": "Sparkle" }, { "value": "shield", "label": "Shield" }, { "value": "gem", "label": "Gem" },
+      { "value": "flame", "label": "Flame" }, { "value": "gift", "label": "Gift" }, { "value": "lock", "label": "Lock" }, { "value": "leaf", "label": "Leaf" } ] },
+    { "type": "text", "id": "candle_text_2", "label": "Badge 2 text", "default": "Made to gift" },
+    { "type": "select", "id": "candle_icon_3", "label": "Badge 3 icon", "default": "lock", "options": [
+      { "value": "sparkle", "label": "Sparkle" }, { "value": "shield", "label": "Shield" }, { "value": "gem", "label": "Gem" },
+      { "value": "flame", "label": "Flame" }, { "value": "gift", "label": "Gift" }, { "value": "lock", "label": "Lock" }, { "value": "leaf", "label": "Leaf" } ] },
+    { "type": "text", "id": "candle_text_3", "label": "Badge 3 text", "default": "Secure checkout" }
+  ],
+  "presets": [{ "name": "Trust badges" }]
+}
+{% endschema %}

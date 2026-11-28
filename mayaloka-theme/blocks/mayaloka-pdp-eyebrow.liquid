@@ -1,0 +1,65 @@
+{% comment %}
+  Small collection link above the product title, e.g. "NECKLACE" or "MOMBATTI".
+  Prefers the Mombatti collection, then the first collection that isn't "all"/"frontpage".
+{% endcomment %}
+{%- liquid
+  assign product = closest.product
+  assign eyebrow_collection = blank
+  for c in product.collections
+    if c.handle == 'mombatti'
+      assign eyebrow_collection = c
+      break
+    endif
+  endfor
+  if eyebrow_collection == blank
+    for c in product.collections
+      unless c.handle == 'all' or c.handle == 'frontpage'
+        assign eyebrow_collection = c
+        break
+      endunless
+    endfor
+  endif
+-%}
+
+{%- if eyebrow_collection != blank -%}
+  <a
+    href="{{ eyebrow_collection.url }}"
+    class="mayaloka-pdp-eyebrow"
+    {{ block.shopify_attributes }}
+  >
+    {{- eyebrow_collection.title | escape -}}
+  </a>
+{%- endif -%}
+
+{% stylesheet %}
+  .mayaloka-pdp-eyebrow {
+    display: inline-block;
+    font-family: var(--mayaloka-font-label);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--mayaloka-maroon);
+    text-decoration: none;
+    margin-bottom: -4px;
+  }
+
+  .mayaloka-pdp-eyebrow:hover {
+    color: var(--mayaloka-maroon-dark);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection label",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows a link to the product's collection above the title."
+    }
+  ],
+  "presets": [{ "name": "Collection label" }]
+}
+{% endschema %}

@@ -134,26 +134,138 @@
     max-width: 520px;
   }
 
-  .product-information--mayaloka-pdp .product-form-buttons {
-    align-items: stretch;
+  @media screen and (min-width: 990px) {
+    .product-information--mayaloka-pdp .product-details > .group-block {
+      padding-inline-start: 24px;
+    }
   }
 
-  .product-information--mayaloka-pdp .product-form-buttons .quantity-selector-wrapper {
-    flex: 1 0 100%;
+  /* Price + tax note */
+  .product-information--mayaloka-pdp product-price .compare-at-price {
+    margin-inline-end: 8px;
+    color: var(--mayaloka-ink-soft);
+    font-weight: 400 !important;
+    font-size: .75em;
   }
 
-  .product-information--mayaloka-pdp .product-form-buttons > .add-to-cart-component,
-  .product-information--mayaloka-pdp .product-form-buttons > .accelerated-checkout-block {
-    min-width: 0;
+  .product-information--mayaloka-pdp product-price .tax-note {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--mayaloka-font-body);
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    letter-spacing: .02em;
+    color: var(--mayaloka-ink-soft) !important;
   }
 
   .product-information--mayaloka-pdp .product-inventory__status {
     color: var(--mayaloka-maroon);
     font-size: 0.8rem;
+    font-weight: 600;
   }
 
   .product-information--mayaloka-pdp .rating-wrapper {
     color: var(--mayaloka-gold);
+  }
+
+  /* Variant picker labels */
+  .product-information--mayaloka-pdp .variant-option legend,
+  .product-information--mayaloka-pdp .variant-option__select-wrapper label,
+  .product-information--mayaloka-pdp .variant-option > label {
+    font-family: var(--mayaloka-font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--mayaloka-ink);
+  }
+
+  /* Buy buttons: [qty] [Add to cart] on one row, Buy it now full width below */
+  .product-information--mayaloka-pdp .product-form-buttons {
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .product-information--mayaloka-pdp .product-form-buttons .quantity-selector-wrapper {
+    flex: 0 0 auto;
+  }
+
+  .product-information--mayaloka-pdp .product-form-buttons .quantity-selector {
+    height: 52px;
+    border: 1px solid rgba(35, 31, 32, .3);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .product-information--mayaloka-pdp .product-form-buttons .quantity-selector :is(.quantity-minus, .quantity-plus) {
+    border-radius: 0;
+  }
+
+  .product-information--mayaloka-pdp .product-form-buttons > .add-to-cart-component {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .product-information--mayaloka-pdp .product-form-buttons > .accelerated-checkout-block {
+    flex: 1 0 100%;
+    min-width: 0;
+  }
+
+  .product-information--mayaloka-pdp .add-to-cart-button {
+    min-height: 52px;
+    padding-block: 0 !important;
+    border: 1px solid var(--mayaloka-maroon) !important;
+    border-radius: 0 !important;
+    background: var(--mayaloka-maroon) !important;
+    color: #fff !important;
+    font-family: var(--mayaloka-font-body);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    box-shadow: none !important;
+    transition: background-color .2s ease, border-color .2s ease;
+  }
+
+  .product-information--mayaloka-pdp .add-to-cart-button:not([disabled]):hover {
+    background: var(--mayaloka-maroon-dark) !important;
+    border-color: var(--mayaloka-maroon-dark) !important;
+  }
+
+  .product-information--mayaloka-pdp .add-to-cart-button[disabled] {
+    background: rgba(35, 31, 32, .08) !important;
+    border-color: rgba(35, 31, 32, .2) !important;
+    color: var(--mayaloka-ink-soft) !important;
+    opacity: 1;
+  }
+
+  .product-information--mayaloka-pdp .accelerated-checkout-block {
+    --shopify-accelerated-checkout-button-block-size: 52px;
+    --shopify-accelerated-checkout-button-border-radius: 0px;
+    --shopify-accelerated-checkout-button-box-shadow: none;
+  }
+
+  .product-information--mayaloka-pdp .shopify-payment-button__button--unbranded {
+    min-height: 52px;
+    border: 1px solid var(--mayaloka-ink) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--mayaloka-ink) !important;
+    font-family: var(--mayaloka-font-body);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  .product-information--mayaloka-pdp .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+    background: var(--mayaloka-ink) !important;
+    color: #fff !important;
+  }
+
+  .product-information--mayaloka-pdp .shopify-payment-button__more-options {
+    font-size: 12px;
+    color: var(--mayaloka-ink-soft);
   }
 
   @media screen and (max-width: 749px) {

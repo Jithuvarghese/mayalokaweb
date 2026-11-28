@@ -1,0 +1,166 @@
+{% comment %}
+  PDP accordions (Description / Product details / Care / Shipping & returns).
+  Markup lives in snippets/mayaloka-product-metafields.liquid.
+{% endcomment %}
+<div class="mayaloka-pdp-details" {{ block.shopify_attributes }}>
+  {% render 'mayaloka-product-metafields',
+    product: closest.product,
+    care_jewellery: block.settings.care_jewellery,
+    care_candle: block.settings.care_candle,
+    shipping_text: block.settings.shipping_text
+  %}
+</div>
+
+{% stylesheet %}
+  .mayaloka-pdp-details {
+    width: 100%;
+  }
+
+  .mayaloka-product-details {
+    width: 100%;
+    border-top: 1px solid rgba(35, 31, 32, .14);
+  }
+
+  .mayaloka-product-details details {
+    border-bottom: 1px solid rgba(35, 31, 32, .14);
+  }
+
+  .mayaloka-product-details summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 18px 32px 18px 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--mayaloka-font-body);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--mayaloka-ink);
+    transition: color .2s ease;
+  }
+
+  .mayaloka-product-details summary:hover {
+    color: var(--mayaloka-maroon);
+  }
+
+  .mayaloka-product-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* plus / minus icon */
+  .mayaloka-product-details summary::before,
+  .mayaloka-product-details summary::after {
+    content: '';
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    width: 12px;
+    height: 1.5px;
+    background: var(--mayaloka-maroon);
+    transition: transform .25s ease;
+  }
+
+  .mayaloka-product-details summary::after {
+    transform: rotate(90deg);
+  }
+
+  .mayaloka-product-details details[open] summary::after {
+    transform: rotate(0deg);
+  }
+
+  .mayaloka-product-details__content {
+    padding: 0 0 20px;
+    font-family: var(--mayaloka-font-body);
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--mayaloka-ink-soft);
+  }
+
+  .mayaloka-product-details__content p {
+    margin: 0 0 10px;
+  }
+
+  .mayaloka-product-details__content ul {
+    margin: 0 0 10px;
+    padding-left: 18px;
+  }
+
+  .mayaloka-product-details__content li {
+    margin-bottom: 4px;
+  }
+
+  .mayaloka-product-details__content > :last-child {
+    margin-bottom: 0;
+  }
+
+  .mayaloka-product-details__row {
+    display: grid;
+    grid-template-columns: minmax(7rem, .7fr) 1.3fr;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(35, 31, 32, .12);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .mayaloka-product-details__row:last-child {
+    border-bottom: 0;
+  }
+
+  .mayaloka-product-details__row > :first-child {
+    font-weight: 700;
+    color: var(--mayaloka-ink);
+  }
+
+  .mayaloka-product-details__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+
+  .mayaloka-product-details__content a {
+    color: var(--mayaloka-maroon);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .mayaloka-product-details__row {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product accordions",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Description and product details come from the product. Care text below is shown only when the product has no material & care metafield."
+    },
+    {
+      "type": "richtext",
+      "id": "care_jewellery",
+      "label": "Care instructions — jewellery",
+      "default": "<p>Wear it often and it will stay beautiful.</p><ul><li>Keep away from water, sweat, perfume and lotions.</li><li>Put it on last and take it off first.</li><li>Wipe gently with a soft, dry cloth after wearing.</li><li>Store in a dry pouch or box, away from other pieces.</li></ul>"
+    },
+    {
+      "type": "richtext",
+      "id": "care_candle",
+      "label": "Care instructions — candles",
+      "default": "<ul><li>On the first burn, let the wax melt all the way to the edges.</li><li>Trim the wick to about 5 mm before every burn.</li><li>Burn for no more than 4 hours at a time.</li><li>Keep away from drafts, children, pets and anything flammable.</li><li>Never leave a burning candle unattended.</li></ul>"
+    },
+    {
+      "type": "richtext",
+      "id": "shipping_text",
+      "label": "Shipping & returns",
+      "default": "<p>Every order is packed with care. Delivery timelines, shipping charges and return eligibility are explained in our policies.</p>"
+    }
+  ],
+  "presets": [{ "name": "Product accordions" }]
+}
+{% endschema %}
