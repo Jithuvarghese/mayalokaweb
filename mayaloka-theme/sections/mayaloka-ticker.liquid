@@ -14,7 +14,7 @@
 </div>
 
 {% stylesheet %}
-  @media (max-width: 1190px) { .mayaloka-ticker { display: none; } }
+  /* Shown on all screen sizes (the hero no longer has its own mobile ticker) */
 
   .mayaloka-ticker {
     background: var(--mayaloka-maroon);
@@ -42,6 +42,12 @@
   @keyframes mayaloka-scroll-left {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 749px) {
+    .mayaloka-ticker { padding: 10px 0; border-width: 2px; }
+    .mayaloka-ticker__track { gap: 24px; }
+    .mayaloka-ticker__track span { font-size: 10px; letter-spacing: .11em; }
   }
 
   @media (prefers-reduced-motion: reduce) {

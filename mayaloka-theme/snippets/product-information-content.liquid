@@ -141,6 +141,21 @@
   }
 
   /* Price + tax note */
+  .product-information--mayaloka-pdp product-price.text-block {
+    font-family: var(--mayaloka-font-body) !important;
+    font-size: clamp(24px, 2vw, 22px) !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: var(--mayaloka-maroon) !important;
+  }
+
+  .product-information--mayaloka-pdp product-price.text-block > div:not(.tax-note),
+  .product-information--mayaloka-pdp product-price.text-block > div:not(.tax-note) :is(div, .price, .price-item, .price-item__group) {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    color: inherit !important;
+  }
+
   .product-information--mayaloka-pdp product-price .compare-at-price {
     margin-inline-end: 8px;
     color: var(--mayaloka-ink-soft);
