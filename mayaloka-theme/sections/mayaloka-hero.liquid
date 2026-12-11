@@ -8,11 +8,23 @@
   assign secondary_label = section.settings.secondary_button_label
   assign secondary_url = section.settings.secondary_button_url
   assign badge_text = section.settings.badge_text
-  assign hero_image = section.settings.hero_image
+  # Background slides: the "Hero image 1-4" pickers, in order. Empty pickers are skipped.
+  assign slide_keys = 'hero_image,hero_image_2,hero_image_3,hero_image_4' | split: ','
+  assign hero_image = blank
+  assign slide_count = 0
+  for slide_key in slide_keys
+    if section.settings[slide_key] != blank
+      if hero_image == blank
+        assign hero_image = section.settings[slide_key]
+      endif
+      assign slide_count = slide_count | plus: 1
+    endif
+  endfor
   assign hero_image_mobile = section.settings.hero_image_mobile
-  assign hero_focal = ''
-  if hero_image.presentation.focal_point
-    assign hero_focal = 'object-position: ' | append: hero_image.presentation.focal_point | append: ';'
+  # The separate mobile image only applies when there is a single slide;
+  # with several slides, phones show the same images cropped to fit.
+  if slide_count > 1
+    assign hero_image_mobile = blank
   endif
   assign hero_focal_mobile = ''
   if hero_image_mobile.presentation.focal_point
@@ -20,10 +32,29 @@
   endif
 %}
 
-<section class="mayaloka-hero mayaloka-hero--full{% if hero_image != blank %} mayaloka-hero--image{% endif %}{% if section.settings.size == 'compact' %} mayaloka-hero--compact{% endif %}">
+<section class="mayaloka-hero mayaloka-hero--full{% if hero_image != blank %} mayaloka-hero--image{% endif %}{% if section.settings.size == 'compact' %} mayaloka-hero--compact{% endif %}" data-hero-interval="{{ section.settings.slide_interval | default: 5 | times: 1000 }}">
   <div class="mayaloka-hero__story">
   {% if hero_image != blank %}
-    {{ hero_image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', class: 'mayaloka-hero__image mayaloka-hero__image--desktop', style: hero_focal }}
+    {% assign slide_index = 0 %}
+    {% for slide_key in slide_keys %}
+      {% assign slide = section.settings[slide_key] %}
+      {% if slide == blank %}{% continue %}{% endif %}
+      {% liquid
+        assign slide_index = slide_index | plus: 1
+        assign slide_focal = ''
+        if slide.presentation.focal_point
+          assign slide_focal = 'object-position: ' | append: slide.presentation.focal_point | append: ';'
+        endif
+        assign slide_class = 'mayaloka-hero__image mayaloka-hero__image--desktop mayaloka-hero__slide'
+        if slide_index == 1
+          assign slide_class = slide_class | append: ' is-active'
+          assign slide_priority = 'high'
+        else
+          assign slide_priority = 'low'
+        endif
+      %}
+      {{ slide | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: slide_priority, sizes: '100vw', class: slide_class, style: slide_focal, data-hero-slide: '' }}
+    {% endfor %}
     {% if hero_image_mobile != blank %}
       {{ hero_image_mobile | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', class: 'mayaloka-hero__image mayaloka-hero__image--mobile', style: hero_focal_mobile }}
     {% endif %}
@@ -115,9 +146,24 @@
     window.addEventListener('resize', fit, { passive: true });
     window.addEventListener('load', fit, { once: true });
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Background carousel: cross-fade through the hero images.
+    // Skipped for visitors who ask for reduced motion, paused while the tab is hidden.
+    const heroSlides = [...(section?.querySelectorAll('[data-hero-slide]') || [])];
+    if (heroSlides.length > 1 && !reducedMotion.matches) {
+      const interval = Number(section.dataset.heroInterval) || 5000;
+      let currentSlide = 0;
+      window.setInterval(() => {
+        if (document.hidden) return;
+        heroSlides[currentSlide].classList.remove('is-active');
+        currentSlide = (currentSlide + 1) % heroSlides.length;
+        heroSlides[currentSlide].classList.add('is-active');
+      }, interval);
+    }
+
     const galleries = section?.querySelectorAll('[data-hero-product-gallery]');
     if (!galleries?.length) return;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     galleries.forEach((gallery) => {
       const slides = [...gallery.querySelectorAll('.mayaloka-hero__collection-image')];
       if (slides.length < 2) return;
@@ -172,6 +218,14 @@
   }
 
   .mayaloka-hero__image { object-fit: cover; }
+
+  /* Background slides fade into each other */
+  .mayaloka-hero__slide {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+
+  .mayaloka-hero__slide.is-active { opacity: 1; }
   .mayaloka-hero__image--mobile { display: none; }
 
   .mayaloka-hero__overlay {
@@ -369,7 +423,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .mayaloka-hero__collection-image { transition: none; }
+    .mayaloka-hero__collection-image,
+    .mayaloka-hero__slide { transition: none; }
     .mayaloka-hero__collection:hover .mayaloka-hero__collection-image.is-active,
     .mayaloka-hero__collection:hover .mayaloka-hero__collection-arrow { transform: none; }
   }
@@ -441,16 +496,48 @@
       "default": "large"
     },
     {
+      "type": "header",
+      "content": "Background images"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add up to 4 images. With more than one, they fade from one to the next automatically. Set a focal point on each image to control how it is cropped on phones."
+    },
+    {
       "type": "image_picker",
       "id": "hero_image",
-      "label": "Hero image",
-      "info": "This image fills the hero background behind the text."
+      "label": "Hero image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_2",
+      "label": "Hero image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_3",
+      "label": "Hero image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_4",
+      "label": "Hero image 4"
+    },
+    {
+      "type": "range",
+      "id": "slide_interval",
+      "label": "Seconds between images",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
     },
     {
       "type": "image_picker",
       "id": "hero_image_mobile",
       "label": "Mobile hero image (optional)",
-      "info": "Shown on screens 749px wide or smaller. Leave empty to use the desktop hero image."
+      "info": "Only used when there is a single hero image. Shown on screens 749px wide or smaller."
     },
     {
       "type": "text",

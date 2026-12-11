@@ -13,23 +13,33 @@
       "blocks": {
         "collection_necklace": {
           "type": "collection",
-          "settings": { "collection": "necklace" }
+          "settings": {
+            "collection": "necklace"
+          }
         },
         "collection_earrings": {
           "type": "collection",
-          "settings": { "collection": "earrings" }
+          "settings": {
+            "collection": "earrings"
+          }
         },
         "collection_rings": {
           "type": "collection",
-          "settings": { "collection": "rings" }
+          "settings": {
+            "collection": "rings"
+          }
         },
         "collection_bracelets": {
           "type": "collection",
-          "settings": { "collection": "bracelets" }
+          "settings": {
+            "collection": "bracelets"
+          }
         },
         "collection_mombatti": {
           "type": "collection",
-          "settings": { "collection": "mombatti" }
+          "settings": {
+            "collection": "mombatti"
+          }
         }
       },
       "block_order": [
@@ -40,7 +50,7 @@
         "collection_mombatti"
       ],
       "settings": {
-        "hero_image": "shopify://shop_images/landing_page_pic.png",
+        "hero_image": "shopify://shop_images/Hero_Image_1.png",
         "hero_image_mobile": "shopify://shop_images/landing_page_pic_vertical.png",
         "kicker": "Modern treasures · Old Indian magic",
         "heading_emphasis": "Welcome to the Loka",
@@ -50,7 +60,11 @@
         "secondary_button_label": "Shop Mombatti",
         "secondary_button_url": "#shop-mombatti",
         "badge_text": "Fashion Jewellery and more",
-        "size": "compact"
+        "size": "compact",
+        "hero_image_2": "shopify://shop_images/Hero_Image_2.png",
+        "hero_image_3": "shopify://shop_images/Hero_Image_3.png",
+        "hero_image_4": "shopify://shop_images/Hero_Image_4.png",
+        "slide_interval": 5
       }
     },
     "mayaloka_ticker": {
