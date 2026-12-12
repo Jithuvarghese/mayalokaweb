@@ -10,6 +10,7 @@
           "type": "story_row",
           "settings": {
             "image_position": "left",
+            "image": "shopify://shop_images/about_1.png",
             "label": "About",
             "heading": "A little world of beautiful things.",
             "body": "<p>Launched in October 2026, Mayaloka is an Indian lifestyle brand housing two distinctive product lines — Fashion Jewellery and Scented Candles.</p><p>Old in the way we look. New in the things we make. Thoughtfully created jewellery, gifts and little worlds, inspired by the India we grew up around.</p>"
@@ -19,6 +20,7 @@
           "type": "story_row",
           "settings": {
             "image_position": "right",
+            "image": "shopify://shop_images/about_2.png",
             "label": "A Little World of Beautiful Things",
             "heading": "Mayaloka means a magical world.",
             "body": "<p>But for Gowri, it means something a little more. Mayaloka is where old meets new, where everything Gowri grew up around meets everything she is building today. It is a world shaped by nostalgia, creativity, self-expression and the simple joy of finding something beautiful.</p><p>And Loka to her is more than a name. It represents the many worlds she hopes to create. One Loka might hold jewellery. Another might hold candles. Another might become something she hasn't even imagined yet.</p><p>Different products. Different stories. Different little worlds, all living under one roof. And so began Mayaloka.</p>"
@@ -28,6 +30,8 @@
           "type": "story_row",
           "settings": {
             "image_position": "left",
+            "image": "shopify://shop_images/about_3.png",
+            "image_shape": "landscape",
             "label": "Where It Began",
             "heading": "How her mother taught her to create.",
             "body": "<p>Lifestyle and fashion have always intrigued Gowri. In some way, they have been a part of her for as long as she can remember. She grew up watching her mother make the simplest things beautiful.</p><p>Her mother taught her how to hold a needle, how to sew a design onto a piece of cloth, how to put colours together and how to make the most beautiful pair of earrings. But more than that, she taught Gowri how to create — how to begin with very little and make something of it, how to trust her hands, her imagination and her instinct.</p><p>She taught Gowri that style didn't have to come from a rulebook. It could be something so personal that it belonged only to you. And without realising it, she was learning much more than craft — she was learning how to make a world of her own.</p>"
@@ -37,6 +41,8 @@
           "type": "story_row",
           "settings": {
             "image_position": "right",
+            "image": "shopify://shop_images/about_4.png",
+            "image_shape": "landscape",
             "label": "Old Meets New",
             "heading": "Old in the way we look. New in the things we make.",
             "body": "<p>There is a little bit of the old in everything I love. Faded paint on old buildings. Hand-painted signs. Worn textures. Nostalgic colours. The little details I grew up seeing around me. These became the visual language of Mayaloka — shaping our colours, typography, packaging and design.</p><p>And then comes the new: the things we create today. Modern jewellery, candles, gifts and the many worlds still to come. That is where Mayaloka lives.</p>"

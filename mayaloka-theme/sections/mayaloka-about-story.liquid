@@ -17,13 +17,14 @@
         assign cite = block.settings.cite
         assign image = block.settings.image
         assign image_position = block.settings.image_position
+        assign image_shape = block.settings.image_shape | default: 'portrait'
       %}
       <div class="mayaloka-about__band">
         <div
           class="mayaloka-about__row mayaloka-about__row--image-{{ image_position }}"
           {{ block.shopify_attributes }}
         >
-          <div class="mayaloka-about__media">
+          <div class="mayaloka-about__media mayaloka-about__media--{{ image_shape }}">
             {% if image != blank %}
               {{ image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'mayaloka-about__photo' }}
             {% else %}
@@ -112,6 +113,14 @@
     overflow: hidden;
   }
 
+  .mayaloka-about__media--landscape {
+    aspect-ratio: 4 / 3;
+  }
+
+  .mayaloka-about__media--original {
+    aspect-ratio: auto;
+  }
+
   .mayaloka-about__photo {
     width: 100%;
     height: 100%;
@@ -119,6 +128,13 @@
     display: block;
   }
 
+  .mayaloka-about__media--original .mayaloka-about__photo {
+    height: auto;
+  }
+
+  .mayaloka-about__media--original .mayaloka-about__photo--placeholder {
+    aspect-ratio: 4 / 5;
+  }
   .mayaloka-about__photo--placeholder {
     background: linear-gradient(160deg, var(--mayaloka-gold-soft), var(--mayaloka-maroon) 75%);
   }
@@ -191,8 +207,7 @@
     .mayaloka-about__row--image-right .mayaloka-about__media,
     .mayaloka-about__row--image-right .mayaloka-about__content {
       order: initial;
-    }
-  }
+    }  }
 {% endstylesheet %}
 
 {% schema %}
@@ -227,6 +242,17 @@
             { "value": "right", "label": "Right" }
           ],
           "default": "left"
+        },
+        {
+          "type": "select",
+          "id": "image_shape",
+          "label": "Image shape",
+          "options": [
+            { "value": "portrait", "label": "Portrait (tall)" },
+            { "value": "landscape", "label": "Landscape (wide)" },
+            { "value": "original", "label": "Original (as uploaded)" }
+          ],
+          "default": "portrait"
         },
         {
           "type": "text",
