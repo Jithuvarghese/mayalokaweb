@@ -76,12 +76,6 @@
             "text": "Handcrafted with trust"
           }
         },
-        "item_2": {
-          "type": "item",
-          "settings": {
-            "text": "Anti-tarnish, always"
-          }
-        },
         "item_3": {
           "type": "item",
           "settings": {
@@ -97,7 +91,6 @@
       },
       "block_order": [
         "item_1",
-        "item_2",
         "item_3",
         "item_4"
       ],
@@ -320,11 +313,60 @@
       },
       "disabled": true
     },
-    "mayaloka_newsletter": {
-      "type": "mayaloka-newsletter",
+    "mayaloka_home_seo": {
+      "type": "mayaloka-home-seo",
+      "blocks": {
+        "box_necklace": {
+          "type": "box",
+          "settings": {
+            "title": "Fashion Necklaces",
+            "text": "Gold-tone chains, chokers and statement necklaces to layer.",
+            "link": "/collections/necklace"
+          }
+        },
+        "box_earrings": {
+          "type": "box",
+          "settings": {
+            "title": "Statement Earrings",
+            "text": "Studs, drops and statement earrings for everyday and festive wear.",
+            "link": "/collections/earrings"
+          }
+        },
+        "box_rings": {
+          "type": "box",
+          "settings": {
+            "title": "Stackable Rings",
+            "text": "Everyday and statement rings to stack or wear alone.",
+            "link": "/collections/rings"
+          }
+        },
+        "box_bracelets": {
+          "type": "box",
+          "settings": {
+            "title": "Fashion Bracelets",
+            "text": "Bracelets to stack, mix and gift.",
+            "link": "/collections/bracelets"
+          }
+        },
+        "box_mombatti": {
+          "type": "box",
+          "settings": {
+            "title": "Scented Candles",
+            "text": "Hand-poured Mombatti candles in café, sweet and floral scents.",
+            "link": "/collections/mombatti"
+          }
+        }
+      },
+      "block_order": [
+        "box_necklace",
+        "box_earrings",
+        "box_rings",
+        "box_bracelets",
+        "box_mombatti"
+      ],
       "settings": {
-        "heading": "Join the Treasure Circle",
-        "subtext": "First access to new drops, bazaar stories, and an insider's note from the founder — no spam, just discoveries."
+        "heading": "Fashion Jewellery and Scented Candles",
+        "subtext": "Shop handcrafted fashion jewellery and hand-poured scented candles by Mayaloka, inspired by old Indian charm. Thoughtful pieces for everyday wear and gifting."
       }
     },
     "mayaloka_mombatti_collections": {
@@ -447,52 +489,41 @@
     "mayaloka_testimonials": {
       "type": "mayaloka-testimonials",
       "blocks": {
-        "sample_1": {
+        "review_vatsal": {
           "type": "testimonial",
           "settings": {
-            "quote": "[Sample] Replace with a real customer review before going live.",
-            "name": "Customer name",
-            "location": "City",
-            "rating": 5,
+            "quote": "We wanted to gift our clients something that felt a little more personal than the usual hampers, and Mayaloka understood exactly what we had in mind. The seasonal holiday themes were such a lovely touch, with each hamper bringing a different travel experience to life. Our clients absolutely loved them, and we couldn't be happier with how everything turned out!",
+            "name": "Vatsal Khirwal",
+            "location": "Jharkhand",
+            "rating": 0,
             "product": ""
           }
         },
-        "sample_2": {
+        "review_piyush": {
           "type": "testimonial",
           "settings": {
-            "quote": "[Sample] Replace with a real customer review before going live.",
-            "name": "Customer name",
-            "location": "City",
-            "rating": 5,
+            "quote": "Mayaloka has the best Jewelry and candles collection in the market. Had purchased the JD and a few other candles from their website, and honestly, one of the best decisions ever. Loved them so much personally that I gifted them to my friends as well.",
+            "name": "Piyush",
+            "location": "Lucknow",
+            "rating": 0,
             "product": ""
           }
         },
-        "sample_3": {
+        "review_karthik": {
           "type": "testimonial",
           "settings": {
-            "quote": "[Sample] Replace with a real customer review before going live.",
-            "name": "Customer name",
-            "location": "City",
-            "rating": 5,
-            "product": ""
-          }
-        },
-        "sample_4": {
-          "type": "testimonial",
-          "settings": {
-            "quote": "[Sample] Replace with a real customer review before going live.",
-            "name": "Customer name",
-            "location": "City",
-            "rating": 5,
-            "product": ""
+            "quote": "Got the most beautiful lotus pond candles made for my collegues, and they turned out even better than I imagined! The attention to detail, packaging and overall presentation was lovely. Everyone appreciated the thought behind the gifts. Thank you, Mayaloka and my dear friend Gowri, for making it so special for me everytime and delivering exceptionally.",
+            "name": "Karthik Shetty",
+            "location": "Bengaluru",
+            "rating": 0,
+            "product": "lotus-pond-candle"
           }
         }
       },
       "block_order": [
-        "sample_1",
-        "sample_2",
-        "sample_3",
-        "sample_4"
+        "review_vatsal",
+        "review_piyush",
+        "review_karthik"
       ],
       "settings": {
         "label": "Kind Words",
@@ -510,7 +541,7 @@
     "mayaloka_mombatti_collections",
     "mayaloka_philosophy",
     "mayaloka_moodboard",
-    "mayaloka_newsletter",
+    "mayaloka_home_seo",
     "mayaloka_shop",
     "mayaloka_press",
     "mayaloka_mombatti"
