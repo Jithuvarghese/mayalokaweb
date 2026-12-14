@@ -66,7 +66,7 @@
           <div class="mayaloka-coll-card__body">
             <h3>{% if product_details %}{{ product.title }}{% else %}{{ title }}{% endif %}</h3>
             {% if description != blank %}
-          <p{% if description == 'Small pieces, unmistakable presence.' %} class="mayaloka-coll-card__description--bold"{% endif %}>{{ description }}</p>
+          <p>{{ description }}</p>
             {% endif %}
             {% if product_details %}
               <span class="mayaloka-coll-card__price">{{ product.price | money_without_trailing_zeros }}</span>
@@ -179,7 +179,6 @@
     margin: 0 0 12px;
   }
 
-  .mayaloka-coll-card__body p.mayaloka-coll-card__description--bold { font-weight: 700; }
 
   .mayaloka-coll-card__price {
     display: block;
